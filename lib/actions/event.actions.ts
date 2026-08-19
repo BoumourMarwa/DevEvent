@@ -13,3 +13,21 @@ export const getSimilarEventsBySlug = async (slug: string) => {
         return [];
     }
 }
+export async function getAllEvents() {
+    await connectDB();
+
+    const events = await Event.find()
+        .sort({ createdAt: -1 })
+        .lean();
+
+    return JSON.parse(JSON.stringify(events));
+}
+export async function getEventBySlug(slug: string) {
+    await connectDB();
+
+    const event = await Event.findOne({
+        slug: slug.trim().toLowerCase()
+    }).lean();
+
+    return event ? JSON.parse(JSON.stringify(event)) : null;
+}
