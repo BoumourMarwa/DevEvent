@@ -21,6 +21,6 @@ npm install
 ```
 Create a .env.local file with your MongoDB, Cloudinary and PostHog credentials, then run:
 ```bash
-npm run dev`
+npm run dev
 ```
 Open http://localhost:3000 to explore the application.
